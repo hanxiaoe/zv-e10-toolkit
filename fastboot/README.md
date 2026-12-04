@@ -22,7 +22,7 @@ Pico serial injection → stage1 establishes USB → computer-side `host/` loads
 
 ## Prerequisites
 
-- RP2040 Pico, a 24-pin USB-C breakout, reset resistor and CC pull-downs: follow [wiring](docs/hardware.md), with a battery installed.
+- RP2040 Pico, a 24-pin USB-C breakout, reset resistor and CC pull-downs: follow [wiring](docs/hardware.md) (see [beginner assembly & recovery prompts](docs/beginner-assembly.md) for a step-by-step illustrated guide), with a battery installed.
 - Build and install the sender firmware using the [Pico setup guide](pico/README.md).
 - Python 3.10+, libusb and `fastboot` from Android platform-tools. Sony-PMCA-RE is not required.
 
@@ -88,6 +88,7 @@ partitions or expose test-pattern drills.
 ## Scope and limitations
 
 - Long sessions no longer hit the approximately four-minute automatic reset; fastboot remains available until you reboot or power off, so large reads/restores can run in one session.
+- **Other CXD90045 bodies (community reports)**: Officially maintained for Sony ZV-E10 only. A community report ([#6](https://github.com/dino2048/zv-e10-toolkit/issues/6)) verified that the prebuilt `stage1.bin` and `stage2-flash.bin` work unmodified on an **ILCE-6100** (same CXD90045 SoC, Sony Multi-port wiring) for 8-bit/HS eMMC initialization and full `fastboot` partition recovery. Use on non-ZV-E10 bodies is experimental: adapt the hardware wiring to the camera's connector (e.g. Multi-port vs. USB-C) and always verify the device's own partition table and backup before flashing.
 - Stage1 serial injection limit: 8168 B. Stage2 staging limit: 1 MiB including sparse headers.
 - Supports `fetch`, raw/sparse `flash` and `reboot`; no `erase` or partition write protection.
 - Recovery covers 16 user partitions, excluding boot0/boot1 and the partition table. It cannot resolve every cause of a bricked camera.

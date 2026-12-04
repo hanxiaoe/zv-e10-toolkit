@@ -22,7 +22,7 @@ Pico 串口注入 `stage1` → stage1 建立 USB 通信 → 电脑端 `host/` �
 
 ## 先准备什么
 
-- RP2040 Pico、24pin USB-C 转接板、复位电阻与 CC 下拉，按 [硬件说明](docs/hardware.zh-CN.md)接线；相机装好电池。
+- RP2040 Pico、24pin USB-C 转接板、复位电阻与 CC 下拉，按 [硬件说明](docs/hardware.zh-CN.md)（零基础图文组装与 AI 救砖提示词见 [零基础组装教程](docs/beginner-assembly.zh-CN.md)）接线；相机装好电池。
 - 按 [Pico 准备说明](pico/README.zh-CN.md)编译并安装发送固件。
 - Python 3.10+、libusb、Android platform-tools 中的 `fastboot`。本路线不需要 Sony-PMCA-RE。
 
@@ -82,6 +82,7 @@ fastboot fetch nflasha10 backup.bin
 ## 范围与限制
 
 - 长会话不再触发约 4 分钟的自动复位；fastboot 会一直保持，直到主动重启或断电，大分区读取/恢复可一次完成。
+- **其他 CXD90045 机型（社区实测）**：官方仅在 Sony ZV-E10 上维护与验证；社区实测报告（[#6](https://github.com/dino2048/zv-e10-toolkit/issues/6)）确认预编译的 `stage1.bin` 与 `stage2-flash.bin` 可在同款 **CXD90045** SoC 的 **ILCE-6100**（Multi 接口）上零修改运行，完成 8-bit/HS eMMC 初始化与 `fastboot` 分区恢复。跨机型属于实验性用法：需自行适配机身接口接线（如 Multi 口与 USB-C 口不同），且刷写前务必核对本机分区表并使用本机备份。
 - stage1 串口注入上限 8168 B；stage2 暂存区 1 MiB，sparse 头部开销也计入传输大小。
 - 提供 `fetch`、raw/sparse `flash`、`reboot`，不提供 `erase`；stage2 没有分区写保护。
 - 恢复脚本支持 16 个用户分区，不处理 boot0/boot1 和分区表，不能覆盖所有变砖原因。
