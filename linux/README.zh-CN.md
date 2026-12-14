@@ -1,6 +1,6 @@
 # Linux 系统内操作
 
-**简体中文** | [English](README.md)
+**简体中文** | [English](README.md) | [Tiếng Việt](README.vi.md)
 
 本目录提供通过 ZV-E10 USB 服务接口使用的主机工具，包括终端连接、文件读取、eMMC 备份、BootROM 读取和离线校验。使用时相机需能够启动 Linux 并接受 USB 服务连接。
 
@@ -92,7 +92,7 @@ $requestFile = 'session/request.json'
 & $python -B .\host\zve10_terminal_client.py --session-dir session\backup-01 --timeout 7200 --request-file $requestFile
 ```
 
-至少预留 5 GiB 空间，按[校验说明](docs/verification.zh-CN.md)校验返回目录中的文件与两遍结果。结束时发送 `close`，等 `state=closed`、`service_returned=true`、`loader_files_removed=true`，再关机、拔 USB、取电池约 30 秒：
+至少预留 5 GiB 空间，按[校验说明](docs/verification.zh-CN.md)校验返回目录中的文件与两遍结果。结束时发送 `close`，等 `state=closed`、`service_returned=true`、`loader_files_removed=true`，再关机、拔 USB、取电池约 5 秒：
 
 ```powershell
 $requestFile = 'session/request.json'
